@@ -1,0 +1,22 @@
+# Python virtual environment
+tf_venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# React
+node_modules/
+frontend/node_modules/
+dist/
+
+# Environment variables
+.env
+
+# Dataset
+backend/model/PetImages/
+
+# Uploaded and test images (optional)
+backend/uploads/
+backend/test_images/
