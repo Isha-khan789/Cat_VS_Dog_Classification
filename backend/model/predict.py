@@ -1,39 +1,34 @@
 import tensorflow as tf
 import numpy as np
 from PIL import Image
+from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
-# Load the trained model
+# Load model
 model = tf.keras.models.load_model("cat_dog_classifier.keras")
 
-# Path to the test image
+# Image path
 image_path = "../test_images/test.jpg"
 
-# Open the image
+# Read image
 image = Image.open(image_path).convert("RGB")
-
-# Resize the image
 image = image.resize((224, 224))
 
-# Convert image to NumPy array
-image = np.array(image)
+# Convert to array
+image = np.array(image).astype("float32")
 
-# Normalize pixel values
-image = image.astype("float32") / 255.0
+# Preprocess for MobileNetV2
+image = preprocess_input(image)
 
 # Add batch dimension
 image = np.expand_dims(image, axis=0)
 
-# Make prediction
+# Predict
 prediction = model.predict(image)
-
-# Get prediction score
 score = prediction[0][0]
 
-# Print raw prediction value
-print("Raw Prediction:", prediction)
+print("Raw Prediction:", score)
 
-# Print final prediction
-if score > 0.5:
-    print(f"Prediction: Dog ({score * 100:.2f}% confidence)")
+if score >= 0.5:
+    print(f"Prediction: Dog ({score * 100:.2f}%)")
 else:
-    print(f"Prediction: Cat ({(1 - score) * 100:.2f}% confidence)")
+    print(f"Prediction: Cat ({(1 - score) * 100:.2f}%)")

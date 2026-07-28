@@ -2,23 +2,7 @@ import React from "react";
 import { FaCloudUploadAlt } from "react-icons/fa";
 import { useState } from "react";
 
-const UploadCard = () => {
-  const [image, setImage] = useState(null);
-  const [preview, setPreview] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const handleImage = (e) => {
-    const file = e.target.files[0];
-
-    if (file) {
-      setImage(file);
-      setPreview(URL.createObjectURL(file));
-    }
-  };
-
-  const predictImage = () => {
-    console.log("Predict clicked");
-  };
+const UploadCard = ({ preview, handleImage, predictImage, loading }) => {
   return (
     <section id="predict" className="bg-slate-950 text-white py-20">
       <div className="max-w-7xl mx-auto px-6">
